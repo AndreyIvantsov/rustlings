@@ -17,6 +17,25 @@
 //   the first element is the string, the second one is the command.
 // - The output element is going to be a vector of strings.
 
+// Это тест по следующим разделам:
+// - Строки
+// - Векторы
+// - Семантика перемещения
+// - Модули
+// - Перечисления
+//
+// Давайте создадим небольшую машину в виде функции. В качестве входных данных мы будем
+// получать список строк и команд. Эти команды определяют, какое действие
+// будет применено к строке. Это может быть:
+// - Преобразование строки в верхний регистр
+// - Удаление части строки
+// - Добавление символа "bar" к строке указанное количество раз
+//
+// Точная форма будет следующей:
+// - Входными данными будет вектор кортежей длиной 2,
+//   первый элемент - строка, второй - команда.
+// - Выходными данными будет вектор строк.
+
 enum Command {
     Uppercase,
     Trim,
@@ -27,7 +46,22 @@ mod my_module {
     use super::Command;
 
     // TODO: Complete the function as described above.
+    // TODO: Завершить функцию, как описано выше.
     // pub fn transformer(input: ???) -> ??? { ??? }
+
+    pub fn transformer(input: Vec<(String, Command)>) -> Vec<String> {
+        let mut result: Vec<String> = Vec::new();
+
+        for (s, c) in input.iter() {
+            match c {
+                Command::Uppercase => result.push(s.to_uppercase()),
+                Command::Trim => result.push(s.trim().to_string()),
+                Command::Append(count) => result.push(s.to_owned() + &"bar".repeat(*count)),
+            }
+        }
+
+        result
+    }
 }
 
 fn main() {
@@ -37,7 +71,10 @@ fn main() {
 #[cfg(test)]
 mod tests {
     // TODO: What do we need to import to have `transformer` in scope?
+    // TODO: Что нам нужно импортировать, чтобы `transformer` оказался в области видимости?
     // use ???;
+
+    use crate::my_module::transformer;
     use super::Command;
 
     #[test]

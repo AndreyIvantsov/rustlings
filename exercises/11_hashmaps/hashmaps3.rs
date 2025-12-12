@@ -6,6 +6,14 @@
 // number of goals the team scored, and the total number of goals the team
 // conceded.
 
+// Дана таблица результатов футбольного матча (по одному результату на строку).
+// Каждая строка имеет вид:
+// <название_команды_1>,<название_команды_2>,<голы_команды_1>,<голы_команды_2>"
+// Пример: "Англия,Франция,4,2" (Англия забила 4 гола, Франция — 2).
+
+// Необходимо создать таблицу результатов, содержащую название команды, общее
+// количество забитых командой голов и общее количество пропущенных командой голов.
+
 use std::collections::HashMap;
 
 // A structure to store the goal details of a team.
@@ -31,6 +39,22 @@ fn build_scores_table(results: &str) -> HashMap<&str, TeamScores> {
         // Keep in mind that goals scored by team 1 will be the number of goals
         // conceded by team 2. Similarly, goals scored by team 2 will be the
         // number of goals conceded by team 1.
+
+        let score_1 = scores.entry(team_1_name).or_insert(TeamScores {
+            goals_scored: 0,
+            goals_conceded: 0,
+        });
+
+        score_1.goals_scored += team_1_score;
+        score_1.goals_conceded += team_2_score;
+
+        let score_2 = scores.entry(team_2_name).or_insert(TeamScores {
+            goals_scored: 0,
+            goals_conceded: 0,
+        });
+
+        score_2.goals_scored += team_2_score;
+        score_2.goals_conceded += team_1_score;
     }
 
     scores
@@ -54,9 +78,11 @@ England,Spain,1,0";
     fn build_scores() {
         let scores = build_scores_table(RESULTS);
 
-        assert!(["England", "France", "Germany", "Italy", "Poland", "Spain"]
-            .into_iter()
-            .all(|team_name| scores.contains_key(team_name)));
+        assert!(
+            ["England", "France", "Germany", "Italy", "Poland", "Spain"]
+                .into_iter()
+                .all(|team_name| scores.contains_key(team_name))
+        );
     }
 
     #[test]

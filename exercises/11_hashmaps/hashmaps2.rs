@@ -8,6 +8,16 @@
 // to insert any more of the fruits that are already in the basket (Apple,
 // Mango, and Lychee).
 
+// Мы собираем разные фрукты, чтобы испечь вкусный фруктовый пирог. Для этого
+// у нас есть корзина, которую мы представим в виде хеш-карты. Ключ
+// обозначает название каждого собранного фрукта, а значение показывает,
+// сколько именно этого фрукта мы собрали. Три вида фруктов —
+// яблоко (4), манго (2) и личи (5) — уже есть в хеш-карте корзины. Вы
+// должны добавить в корзину фрукты так, чтобы в ней было хотя бы по одному фрукту каждого вида и
+// всего более 11 — нам нужно накормить много людей. Вам не разрешается
+// добавлять больше фруктов, которые уже есть в корзине (яблоко,
+// манго и личи).
+
 use std::collections::HashMap;
 
 #[derive(Hash, PartialEq, Eq, Debug)]
@@ -32,6 +42,12 @@ fn fruit_basket(basket: &mut HashMap<Fruit, u32>) {
         // TODO: Insert new fruits if they are not already present in the
         // basket. Note that you are not allowed to put any type of fruit that's
         // already present!
+        if fruit == Fruit::Banana {
+            basket.insert(Fruit::Banana, 4);
+        } else if fruit == Fruit::Pineapple {
+            basket.insert(Fruit::Pineapple, 4);
+        }
+
     }
 }
 
