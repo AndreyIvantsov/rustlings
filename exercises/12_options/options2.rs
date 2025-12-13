@@ -10,7 +10,8 @@ mod tests {
         let optional_target = Some(target);
 
         // TODO: Make this an if-let statement whose value is `Some`.
-        word = optional_target {
+        // TODO: Превратить это в оператор if-let, значением которого будет `Some`.
+        if let Some(word) = optional_target {
             assert_eq!(word, target);
         }
     }
@@ -29,7 +30,10 @@ mod tests {
         // TODO: Make this a while-let statement. Remember that `Vec::pop()`
         // adds another layer of `Option`. You can do nested pattern matching
         // in if-let and while-let statements.
-        integer = optional_integers.pop() {
+        // TODO: Сделайте это оператором while-let. Помните, что `Vec::pop()`
+        // добавляет еще один уровень `Option`. Вы можете использовать вложенное сопоставление с образцом
+        // в операторах if-let и while-let.
+        while let Some(integer) = optional_integers.pop().unwrap() {
             assert_eq!(integer, cursor);
             cursor -= 1;
         }

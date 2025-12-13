@@ -2,8 +2,21 @@
 // If it's before 22:00 (24-hour system), then 5 scoops are left. At 22:00,
 // someone eats it all, so no ice cream is left (value 0). Return `None` if
 // `hour_of_day` is higher than 23.
+
+// Эта функция возвращает количество оставшегося в холодильнике мороженого.
+// Если сейчас до 22:00 (24-часовая система), то осталось 5 шариков.
+// В 22:00 кто-то съедает всё, поэтому мороженого не остаётся (значение 0).
+// Возвращает `None`, если `hour_of_day` больше 23.
+
 fn maybe_ice_cream(hour_of_day: u16) -> Option<u16> {
     // TODO: Complete the function body.
+    if hour_of_day < 22 {
+        return Some(5);
+    } else if hour_of_day < 24 {
+        return Some(0);
+    } else {
+        return None;
+    }
 }
 
 fn main() {
@@ -16,9 +29,9 @@ mod tests {
 
     #[test]
     fn raw_value() {
-        // TODO: Fix this test. How do you get the value contained in the
-        // Option?
-        let ice_creams = maybe_ice_cream(12);
+        // TODO: Fix this test. How do you get the value contained in the Option?
+        // TODO: Исправить этот тест. Как получить значение, содержащееся в Option?
+        let ice_creams = maybe_ice_cream(12).unwrap();
 
         assert_eq!(ice_creams, 5); // Don't change this line.
     }
