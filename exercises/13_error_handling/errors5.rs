@@ -11,6 +11,19 @@
 // context. For this exercise, that context is the potential errors which
 // can be returned in a `Result`.
 
+// Это упражнение — измененная версия упражнения `errors4`. В нем используются некоторые
+// концепции, которые мы рассмотрим позже в курсе, такие как `Box` и
+// трейт `From`. Сейчас неважно понимать их подробно, но
+// вы можете прочитать дальше, если хотите. Пока что рассматривайте тип `Box<dyn ???>` как
+// тип типа «Мне нужно все, что делает ???».
+//
+// Вкратце, этот конкретный вариант использования коробок предназначен для случаев, когда вы хотите владеть
+// значением и вас интересует только то, что это тип, реализующий определенный
+// трейт. Для этого `Box` объявляется как тип `Box<dyn Trait>`, где
+// `Trait` — это трейт, который компилятор ищет для любого значения, используемого в этом
+// контексте. В этом упражнении этот контекст — потенциальные ошибки, которые
+// могут быть возвращены в `Result`.
+
 use std::error::Error;
 use std::fmt;
 
@@ -21,6 +34,7 @@ enum CreationError {
 }
 
 // This is required so that `CreationError` can implement `Error`.
+// Это необходимо для того, чтобы `CreationError` мог реализовать интерфейс `Error`.
 impl fmt::Display for CreationError {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         let description = match *self {
@@ -48,7 +62,11 @@ impl PositiveNonzeroInteger {
 
 // TODO: Add the correct return type `Result<(), Box<dyn ???>>`. What can we
 // use to describe both errors? Is there a trait which both errors implement?
-fn main() {
+
+// TODO: Добавить правильный тип возвращаемого значения `Result<(), Box<dyn ???>>`.
+// Что мы можем использовать для описания обеих ошибок?
+// Существует ли трейт, который реализуют обе ошибки?
+fn main() -> Result<(), Box<dyn Error>> {
     let pretend_user_input = "42";
     let x: i64 = pretend_user_input.parse()?;
     println!("output={:?}", PositiveNonzeroInteger::new(x)?);

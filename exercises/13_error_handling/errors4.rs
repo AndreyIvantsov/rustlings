@@ -11,6 +11,15 @@ impl PositiveNonzeroInteger {
     fn new(value: i64) -> Result<Self, CreationError> {
         // TODO: This function shouldn't always return an `Ok`.
         // Read the tests below to clarify what should be returned.
+
+        // TODO: Эта функция не всегда должна возвращать `Ok`.
+        // Ознакомьтесь с тестами ниже, чтобы уточнить, что именно должно возвращаться.
+        if value < 0 {
+            return Err(CreationError::Negative);
+        }
+        if value == 0 {
+            return Err(CreationError::Zero);
+        }
         Ok(Self(value as u64))
     }
 }

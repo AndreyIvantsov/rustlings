@@ -4,12 +4,19 @@
 // construct to `Option` that can be used to express error conditions. Change
 // the function signature and body to return `Result<String, String>` instead
 // of `Option<String>`.
-fn generate_nametag_text(name: String) -> Option<String> {
+
+// TODO: Эта функция отказывается генерировать текст для вывода на бейдж, если
+// вы передаете ей пустую строку. Было бы лучше, если бы она объясняла, в чем проблема,
+// вместо простого возврата `None`. К счастью, в Rust есть аналогичная
+// конструкция `Option`, которую можно использовать для выражения условий ошибки. Измените
+// сигнатуру и тело функции, чтобы она возвращала `Result<String, String>` вместо
+// `Option<String>`.
+fn generate_nametag_text(name: String) -> Result<String, String> {
     if name.is_empty() {
         // Empty names aren't allowed
-        None
+        Err(String::from("Empty names aren't allowed"))
     } else {
-        Some(format!("Hi! My name is {name}"))
+        Ok(format!("Hi! My name is {name}"))
     }
 }
 

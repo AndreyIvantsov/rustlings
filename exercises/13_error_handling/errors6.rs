@@ -4,7 +4,13 @@
 // a custom error type to make it possible for callers to decide what to do next
 // when our function returns an error.
 
-use std::num::ParseIntError;
+// Использование универсальных типов ошибок, таких как `Box<dyn Error>`, не рекомендуется для
+// кода библиотеки, где вызывающие функции могут захотеть принимать решения на основе содержимого ошибки,
+// вместо того, чтобы выводить ее на экран или передавать дальше. Здесь мы определяем
+// пользовательский тип ошибки, чтобы вызывающие функции могли решить, что делать дальше,
+// когда наша функция возвращает ошибку.
+
+use std::num::{ParseIntError};
 
 #[derive(PartialEq, Debug)]
 enum CreationError {
@@ -13,6 +19,7 @@ enum CreationError {
 }
 
 // A custom error type that we will be using in `PositiveNonzeroInteger::parse`.
+// Пользовательский тип ошибки, который мы будем использовать в `PositiveNonzeroInteger::parse`.
 #[derive(PartialEq, Debug)]
 enum ParsePosNonzeroError {
     Creation(CreationError),
@@ -26,6 +33,13 @@ impl ParsePosNonzeroError {
 
     // TODO: Add another error conversion function here.
     // fn from_parse_int(???) -> Self { ??? }
+
+    // TODO: Добавить здесь еще одну функцию преобразования ошибок.
+    // fn from_parse_int(???) -> Self { ??? }
+    fn from_parse_int(err: ParseIntError) -> Self {
+        Self::ParseInt(err)
+    }
+
 }
 
 #[derive(PartialEq, Debug)]
@@ -43,7 +57,13 @@ impl PositiveNonzeroInteger {
     fn parse(s: &str) -> Result<Self, ParsePosNonzeroError> {
         // TODO: change this to return an appropriate error instead of panicking
         // when `parse()` returns an error.
-        let x: i64 = s.parse().unwrap();
+        // TODO: изменить это так, чтобы вместо паники возвращалось соответствующее сообщение об ошибке
+        // когда `parse()` возвращает ошибку.
+        let x: i64 = match s.parse() {
+            Err(err) => return Err(ParsePosNonzeroError::ParseInt(err)),
+            Ok(n) => n
+        };
+
         Self::new(x).map_err(ParsePosNonzeroError::from_creation)
     }
 }
