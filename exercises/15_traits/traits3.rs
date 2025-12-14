@@ -3,7 +3,14 @@ trait Licensed {
     // implementors like the two structs below can share that default behavior
     // without repeating the function.
     // The default license information should be the string "Default license".
-    fn licensing_info(&self) -> String;
+
+    // TODO: Добавить реализацию по умолчанию для `licensing_info`, чтобы
+    // разработчики, подобные двум структурам ниже, могли использовать это поведение по умолчанию
+    // без повторения функции.
+    // Информация о лицензии по умолчанию должна представлять собой строку "Default license".
+    fn licensing_info(&self) -> String {
+        String::from("Default license")
+    }
 }
 
 struct SomeSoftware {

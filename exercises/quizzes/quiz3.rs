@@ -11,15 +11,32 @@
 // Make the necessary code changes in the struct `ReportCard` and the impl
 // block to support alphabetical report cards in addition to numerical ones.
 
+// Этот тест проверяет:
+// - Обобщения
+// - Трейты
+//
+// В вымышленной волшебной школе появилась новая система генерации табелей успеваемости, написанная
+// на Rust! В настоящее время система поддерживает только создание табелей, где
+// оценка ученика представлена численно (например, 1.0 -> 5.5). Однако,
+// школа также выставляет оценки в алфавитном порядке (A+ -> F-) и должна иметь возможность
+// печатать оба типа табелей!
+
+// Внесите необходимые изменения в код структуры `ReportCard` и блока реализации,
+// чтобы поддерживать не только числовые, но и алфавитные табели успеваемости.
+
+use std::fmt::Display;
+
 // TODO: Adjust the struct as described above.
-struct ReportCard {
-    grade: f32,
+// TODO: Скорректируйте структуру, как описано выше.
+struct ReportCard<T:Display> {
+    grade: T,
     student_name: String,
     student_age: u8,
 }
 
 // TODO: Adjust the impl block as described above.
-impl ReportCard {
+// TODO: Скорректируйте блок impl, как описано выше.
+impl<T:Display> ReportCard<T> {
     fn print(&self) -> String {
         format!(
             "{} ({}) - achieved a grade of {}",

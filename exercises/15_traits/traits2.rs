@@ -5,6 +5,16 @@ trait AppendBar {
 // TODO: Implement the trait `AppendBar` for a vector of strings.
 // `append_bar` should push the string "Bar" into the vector.
 
+// TODO: Реализовать трейт `AppendBar` для вектора строк.
+// `append_bar` должен добавлять строку "Bar" в вектор.
+
+impl AppendBar for Vec<String> {
+    fn append_bar(mut self) -> Self {
+        self.push(String::from("Bar"));
+        self
+    }
+}
+
 fn main() {
     // You can optionally experiment here.
 }

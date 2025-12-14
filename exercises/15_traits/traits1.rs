@@ -1,11 +1,18 @@
 // The trait `AppendBar` has only one function which appends "Bar" to any object
 // implementing this trait.
+
+// Трейт `AppendBar` имеет только одну функцию, которая добавляет "Bar" к любому объекту.
+// реализующий этот трейт.
 trait AppendBar {
     fn append_bar(self) -> Self;
 }
 
 impl AppendBar for String {
     // TODO: Implement `AppendBar` for the type `String`.
+    // TODO: Реализовать `AppendBar` для типа `String`.
+    fn append_bar(self) -> Self {
+        self + "Bar"
+    }
 }
 
 fn main() {
