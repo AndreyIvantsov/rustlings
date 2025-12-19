@@ -15,6 +15,22 @@ Furthermore, the `std::str` module offers a trait called [`FromStr`](https://doc
 
 These should be the main ways ***within the standard library*** to convert data into your desired types.
 
+## Ru
+Rust предлагает множество способов преобразования значения одного типа в значение другого типа.
+
+Самая простая форма преобразования типов — это выражение приведения типа. Оно обозначается бинарным оператором `as`. Например, `println!("{}", 1 + 1.0);` не скомпилируется, так как `1` — это целое число, а `1.0` — число с плавающей запятой. Однако `println!("{}", 1 as f32 + 1.0)` должно скомпилироваться. Упражнение [`using_as`](using_as.rs) призвано решить эту проблему.
+
+Rust также предлагает трейты, которые упрощают преобразование типов при реализации. Эти трейты можно найти в модуле [`convert`](https://doc.rust-lang.org/std/convert/index.html).
+Вот эти трейты:
+
+- `From` и `Into`, описанные в [`from_into`](from_into.rs)
+- `TryFrom` и `TryInto` описаны в [`try_from_into`](try_from_into.rs)
+- `AsRef` и `AsMut` описаны в [`as_ref_mut`](as_ref_mut.rs)
+
+Кроме того, в модуле `std::str` есть трейт [`FromStr`](https://doc.rust-lang.org/std/str/trait.FromStr.html), который помогает преобразовывать строки в целевые типы с помощью метода `parse` для строк. Если для заданного типа `Person` всё реализовано правильно, то `let p: Person = "Mark,20".parse().unwrap()` должно компилироваться и работать без ошибок.
+
+Это основные способы ***в рамках стандартной библиотеки*** преобразования данных в нужные вам типы.
+
 ## Further information
 
 These are not directly covered in the book, but the standard library has a great documentation for it.

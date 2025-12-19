@@ -4,6 +4,12 @@
 // number of exercises with a given progress. Recreate this counting
 // functionality using iterators. Try to not use imperative loops (for/while).
 
+// Давайте определим простую модель для отслеживания прогресса выполнения упражнений Rustlings.
+// Прогресс будет моделироваться с помощью хэш-карты. Название упражнения — это ключ, а
+// прогресс — это значение. Были созданы две функции подсчета для подсчета
+// количества упражнений с заданным прогрессом. Воссоздайте эту функциональность подсчета,
+// используя итераторы. Старайтесь не использовать императивные циклы (for/while).
+
 use std::collections::HashMap;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -23,11 +29,15 @@ fn count_for(map: &HashMap<String, Progress>, value: Progress) -> usize {
     count
 }
 
-// TODO: Implement the functionality of `count_for` but with an iterator instead
-// of a `for` loop.
+// TODO: Implement the functionality of `count_for` but with an iterator instead of a `for` loop.
+// TODO: Реализовать функциональность `count_for`, но с итератором вместо цикла `for`.
 fn count_iterator(map: &HashMap<String, Progress>, value: Progress) -> usize {
     // `map` is a hash map with `String` keys and `Progress` values.
+    // `map` — это хеш-карта с ключами типа `String` и значениями типа `Progress`.
     // map = { "variables1": Complete, "from_str": None, … }
+    // let mut map_iter = map.iter();
+    map.iter().filter(|&(_, &v)| v == value).count()
+
 }
 
 fn count_collection_for(collection: &[HashMap<String, Progress>], value: Progress) -> usize {
@@ -44,14 +54,32 @@ fn count_collection_for(collection: &[HashMap<String, Progress>], value: Progres
 
 // TODO: Implement the functionality of `count_collection_for` but with an
 // iterator instead of a `for` loop.
+// TODO: Реализовать функциональность `count_collection_for`, но с итератором вместо цикла `for`.
 fn count_collection_iterator(collection: &[HashMap<String, Progress>], value: Progress) -> usize {
     // `collection` is a slice of hash maps.
     // collection = [{ "variables1": Complete, "from_str": None, … },
     //               { "variables2": Complete, … }, … ]
+    collection.iter().map(|map| count_iterator(map, value)).sum()
+}
+
+fn get_map() -> HashMap<String, Progress> {
+    use Progress::*;
+
+    let mut map = HashMap::new();
+    map.insert(String::from("variables1"), Complete);
+    map.insert(String::from("functions1"), Complete);
+    map.insert(String::from("hashmap1"), Complete);
+    map.insert(String::from("arc1"), Some);
+    map.insert(String::from("as_ref_mut"), None);
+    map.insert(String::from("from_str"), None);
+
+    map
 }
 
 fn main() {
     // You can optionally experiment here.
+    let m = get_map();
+    count_iterator(&m, Progress::Complete);
 }
 
 #[cfg(test)]

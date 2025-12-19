@@ -3,6 +3,11 @@
 // multiple `Planet`s. The planets take ownership of the sun, indicating that
 // they revolve around the sun.
 
+// В этом упражнении мы хотим выразить концепцию множественных владельцев с помощью
+// типа `Rc<T>`. Это модель нашей солнечной системы — есть тип `Солнце` и
+// несколько типов `Планеты`. Планеты берут на себя владение Солнцем, указывая на то, что
+// они вращаются вокруг Солнца.
+
 use std::rc::Rc;
 
 #[derive(Debug)]
@@ -60,17 +65,20 @@ mod tests {
         jupiter.details();
 
         // TODO
-        let saturn = Planet::Saturn(Rc::new(Sun));
+        let saturn = Planet::Saturn(Rc::clone(&sun));
+        // let saturn = Planet::Saturn(Rc::new(Sun));
         println!("reference count = {}", Rc::strong_count(&sun)); // 7 references
         saturn.details();
 
-        // TODO
-        let uranus = Planet::Uranus(Rc::new(Sun));
+        //
+        let uranus = Planet::Saturn(Rc::clone(&sun));
+        // let uranus = Planet::Uranus(Rc::new(Sun));
         println!("reference count = {}", Rc::strong_count(&sun)); // 8 references
         uranus.details();
 
         // TODO
-        let neptune = Planet::Neptune(Rc::new(Sun));
+        let neptune = Planet::Saturn(Rc::clone(&sun));
+        // let neptune = Planet::Neptune(Rc::new(Sun));
         println!("reference count = {}", Rc::strong_count(&sun)); // 9 references
         neptune.details();
 
@@ -91,13 +99,13 @@ mod tests {
         drop(mars);
         println!("reference count = {}", Rc::strong_count(&sun)); // 4 references
 
-        // TODO
+        drop(earth);
         println!("reference count = {}", Rc::strong_count(&sun)); // 3 references
 
-        // TODO
+        drop(venus);
         println!("reference count = {}", Rc::strong_count(&sun)); // 2 references
 
-        // TODO
+        drop(mercury);
         println!("reference count = {}", Rc::strong_count(&sun)); // 1 reference
 
         assert_eq!(Rc::strong_count(&sun), 1);

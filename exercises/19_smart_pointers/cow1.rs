@@ -3,6 +3,11 @@
 // lazily when mutation or ownership is required. The type is designed to work
 // with general borrowed data via the `Borrow` trait.
 
+// В этом упражнении рассматривается интеллектуальный указатель `Cow` (Clone-On-Write). Он может
+// заключать в себе и обеспечивать неизменяемый доступ к заимствованным данным и клонировать данные
+// лениво, когда требуется изменение или владение. Тип предназначен для работы
+// с общими заимствованными данными через трейт `Borrow`.
+
 use std::borrow::Cow;
 
 fn abs_all(input: &mut Cow<[i32]>) {
@@ -10,6 +15,7 @@ fn abs_all(input: &mut Cow<[i32]>) {
         let value = input[ind];
         if value < 0 {
             // Clones into a vector if not already owned.
+            // Клонирует в вектор, если он еще не принадлежит.
             input.to_mut()[ind] = -value;
         }
     }
@@ -26,6 +32,7 @@ mod tests {
     #[test]
     fn reference_mutation() {
         // Clone occurs because `input` needs to be mutated.
+        // Клонирование происходит потому, что `input` необходимо изменить.
         let vec = vec![-1, 0, 1];
         let mut input = Cow::from(&vec);
         abs_all(&mut input);
@@ -35,11 +42,13 @@ mod tests {
     #[test]
     fn reference_no_mutation() {
         // No clone occurs because `input` doesn't need to be mutated.
+        // Клонирование не происходит, потому что `input` не требует изменения.
         let vec = vec![0, 1, 2];
         let mut input = Cow::from(&vec);
         abs_all(&mut input);
         // TODO: Replace `todo!()` with `Cow::Owned(_)` or `Cow::Borrowed(_)`.
-        assert!(matches!(input, todo!()));
+        // TODO: Замените `todo!()` на `Cow::Owned(_)` или `Cow::Borrowed(_)`.
+        assert!(matches!(input, Cow::Borrowed(_)));
     }
 
     #[test]
@@ -52,7 +61,8 @@ mod tests {
         let mut input = Cow::from(vec);
         abs_all(&mut input);
         // TODO: Replace `todo!()` with `Cow::Owned(_)` or `Cow::Borrowed(_)`.
-        assert!(matches!(input, todo!()));
+        // TODO: Замените `todo!()` на `Cow::Owned(_)` или `Cow::Borrowed(_)`.
+        assert!(matches!(input, Cow::Owned(_)));
     }
 
     #[test]
@@ -63,7 +73,8 @@ mod tests {
         let vec = vec![-1, 0, 1];
         let mut input = Cow::from(vec);
         abs_all(&mut input);
-        // TODO: Replace `todo!()` with `Cow::Owned(_)` or `Cow::Borrowed(_)`.
-        assert!(matches!(input, todo!()));
+        // TODO: Replace `todo!()` with `Cow::Owned(_)` or `Cow::Borrowed(_)`
+        // TODO: Замените `todo!()` на `Cow::Owned(_)` или `Cow::Borrowed(_)`.
+        assert!(matches!(input, Cow::Owned(_)));
     }
 }

@@ -3,6 +3,11 @@
 // wait until all the spawned threads have finished and should collect their
 // return values into a vector.
 
+// Эта программа запускает несколько потоков, каждый из которых работает не менее 250 мс, и
+// каждый поток возвращает время, затраченное на выполнение. Программа должна
+// дождаться завершения всех запущенных потоков и собрать их
+// возвращаемые значения в вектор.
+
 use std::{
     thread,
     time::{Duration, Instant},
@@ -24,6 +29,11 @@ fn main() {
     for handle in handles {
         // TODO: Collect the results of all threads into the `results` vector.
         // Use the `JoinHandle` struct which is returned by `thread::spawn`.
+
+        // TODO: Собрать результаты всех потоков в вектор `results`.
+        // Используйте структуру `JoinHandle`, возвращаемую функцией `thread::spawn`.
+
+        results.push(handle.join().unwrap());
     }
 
     if results.len() != 10 {

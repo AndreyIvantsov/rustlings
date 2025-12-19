@@ -10,10 +10,25 @@ fn factorial(num: u64) -> u64 {
     // - additional variables
     // For an extra challenge, don't use:
     // - recursion
+
+    // TODO: Дополните эту функцию, чтобы она возвращала факториал числа `num`, который
+    // определяется как `1 * 2 * 3 * … * num`.
+    // https://en.wikipedia.org/wiki/Factorial
+    //
+    // Не используйте:
+    // - преждевременный возврат (используя ключевое слово `return` явно)
+    // Старайтесь не использовать:
+    // - циклы императивного типа (for/while)
+    // - дополнительные переменные
+    // Для дополнительной сложности не используйте:
+    // - рекурсию
+
+    (1..=num).collect::<Vec<u64>>().iter().product()
 }
 
 fn main() {
     // You can optionally experiment here.
+    println!("{}", factorial(3));
 }
 
 #[cfg(test)]

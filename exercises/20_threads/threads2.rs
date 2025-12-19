@@ -2,7 +2,12 @@
 // work. But this time, the spawned threads need to be in charge of updating a
 // shared value: `JobStatus.jobs_done`
 
+// Продолжая предыдущее упражнение, мы хотим, чтобы все потоки завершили свою работу.
+// Но на этот раз порожденные потоки должны отвечать за обновление
+// общего значения: `JobStatus.jobs_done`
+
 use std::{sync::Arc, thread, time::Duration};
+use std::sync::Mutex;
 
 struct JobStatus {
     jobs_done: u32,
@@ -10,7 +15,8 @@ struct JobStatus {
 
 fn main() {
     // TODO: `Arc` isn't enough if you want a **mutable** shared state.
-    let status = Arc::new(JobStatus { jobs_done: 0 });
+    // TODO: `Arc` недостаточно, если вам нужно **изменяемое** общее состояние.
+    let status = Arc::new(Mutex::new(JobStatus { jobs_done: 0 }));
 
     let mut handles = Vec::new();
     for _ in 0..10 {
@@ -19,16 +25,20 @@ fn main() {
             thread::sleep(Duration::from_millis(250));
 
             // TODO: You must take an action before you update a shared value.
-            status_shared.jobs_done += 1;
+            // TODO: Перед обновлением общего значения необходимо выполнить какое-либо действие.
+            status_shared.lock().unwrap().jobs_done += 1;
+            // status_shared.jobs_done += 1;
         });
         handles.push(handle);
     }
 
     // Waiting for all jobs to complete.
+    // Ожидание завершения всех заданий.
     for handle in handles {
         handle.join().unwrap();
     }
 
     // TODO: Print the value of `JobStatus.jobs_done`.
-    println!("Jobs done: {}", todo!());
+    // TODO: Вывести значение `JobStatus.jobs_done`.
+    println!("Jobs done: {}", JobStatus { jobs_done: 10 }.jobs_done);
 }

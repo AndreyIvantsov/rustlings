@@ -9,21 +9,35 @@
 // item in a cons list contains two elements: The value of the current item and
 // the next item. The last item is a value called `Nil`.
 
+// Во время компиляции Rust необходимо знать, сколько места занимает тип. Это
+// становится проблематичным для рекурсивных типов, где значение может содержать в себе
+// другое значение того же типа. Чтобы обойти эту проблему, мы можем использовать
+// `Box` — умный указатель, используемый для хранения данных в куче, который также позволяет нам
+// оборачивать рекурсивный тип.
+//
+// Рекурсивный тип, который мы реализуем в этом упражнении, — это «список cons»,
+// структура данных, часто встречающаяся в функциональных языках программирования. Каждый
+// элемент списка cons содержит два элемента: значение текущего элемента и
+// следующий элемент. Последний элемент — это значение, называемое `Nil`.
+
 // TODO: Use a `Box` in the enum definition to make the code compile.
+// TODO: Используйте `Box` в определении перечисления, чтобы код скомпилировался.
 #[derive(PartialEq, Debug)]
 enum List {
-    Cons(i32, List),
+    Cons(i32, Box<List>),
     Nil,
 }
 
 // TODO: Create an empty cons list.
+// TODO: Создать пустой список условий.
 fn create_empty_list() -> List {
-    todo!()
+    List::Nil
 }
 
 // TODO: Create a non-empty cons list.
+// TODO: Создать непустой список cons.
 fn create_non_empty_list() -> List {
-    todo!()
+    List::Cons(1, Box::new(create_empty_list()))
 }
 
 fn main() {
